@@ -1,0 +1,50 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: terraform-state-bridge
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - configmaps
+  verbs:
+  - create
+  - get
+  - patch
+  - update
+- apiGroups:
+  - ""
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+- apiGroups:
+  - ""
+  resources:
+  - secrets
+  verbs:
+  - get
+- apiGroups:
+  - tfstate.sightmachine.io
+  resources:
+  - terraformstatesources
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - tfstate.sightmachine.io
+  resources:
+  - terraformstatesources/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - tfstate.sightmachine.io
+  resources:
+  - terraformstatesources/status
+  verbs:
+  - get
+  - patch
+  - update
